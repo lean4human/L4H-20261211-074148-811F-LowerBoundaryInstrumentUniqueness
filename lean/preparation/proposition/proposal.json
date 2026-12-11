@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 2$ be an integer and let $(\\varphi_x)_{x\\in\\mathbb Z_d}$ be any labeled orthonormal basis of $\\mathbb C^d$. Write $Q(x)=|\\varphi_x\\rangle\\langle\\varphi_x|$ and let $I$ denote the identity matrix. The closed lower arc used here has parameters\n\n$$\nt\\in[\\tau_d,1],\\qquad\n\\tau_d=\\begin{cases}-1/(d^2-1),&d=2,\\\\(d-2)/(2(d-1)),&d\\ge 3,\\end{cases}\\qquad\ns=-\\frac{2}{d^2}\\left(1-t+\\sqrt{(1-d^2)t^2+(d^2-2)t+1}\\right).\n$$",
+      "id": "closed-lower-arc",
+      "lean_fragment": "  ∀ (d : ℕ), 2 ≤ d →\n    ∀ (U : Matrix.unitaryGroup (Fin d) ℂ) (t : ℝ),\n      (if d = 2 then -1 / ((d : ℝ) ^ 2 - 1)\n       else ((d : ℝ) - 2) / (2 * ((d : ℝ) - 1))) ≤ t →\n      t ≤ 1 →\n      let b : ℝ := Real.sqrt (1 - t)\n      let a : ℝ := (Real.sqrt (1 + ((d : ℝ) ^ 2 - 1) * t) - b) / (d : ℝ)\n      let s : ℝ :=\n        -2 * (1 - t + Real.sqrt ((1 - (d : ℝ) ^ 2) * t ^ 2 +\n          ((d : ℝ) ^ 2 - 2) * t + 1)) / (d : ℝ) ^ 2\n      let Q : Fin d → Matrix (Fin d) (Fin d) ℂ := fun x =>\n        (U : Matrix (Fin d) (Fin d) ℂ) * Matrix.single x x (1 : ℂ) *\n          (U : Matrix (Fin d) (Fin d) ℂ).conjTranspose",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A joint instrument is a family $(J_x)_{x\\in\\mathbb Z_d}$ of completely positive complex-linear maps on $d\\times d$ complex matrices satisfying the following identities for every outcome $x$ and every matrix $\\rho$.",
+      "id": "complete-positivity",
+      "lean_fragment": "      let joint (J : Fin d → (Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ)) :\n          Prop :=\n        (∀ x, (show Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ from\n          fun (outRow, inRow) (outCol, inCol) =>\n            J x (Matrix.single inRow inCol (1 : ℂ)) outRow outCol).PosSemidef) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The meter and channel are\n\n$$\nQ_s(x)=sQ(x)+\\frac{1-s}{d}I,\\qquad I_t(\\rho)=t\\rho+\\frac{1-t}{d}\\operatorname{tr}(\\rho)I .\n$$\n\nA joint instrument is a family $(J_x)_{x\\in\\mathbb Z_d}$ of completely positive complex-linear maps on $d\\times d$ complex matrices satisfying the following identities for every outcome $x$ and every matrix $\\rho$.\n\n$$\n\\sum_{x\\in\\mathbb Z_d}J_x(\\rho)=I_t(\\rho),\\qquad\n\\operatorname{tr}(J_x(\\rho))=\\operatorname{tr}(\\rho Q_s(x)).\n$$",
+      "id": "two-marginals",
+      "lean_fragment": "        (∀ ρ, (∑ x : Fin d, J x ρ) =\n          (t : ℂ) • ρ + ((((1 - t) / (d : ℝ) : ℝ) : ℂ) * Matrix.trace ρ) •\n            (1 : Matrix (Fin d) (Fin d) ℂ)) ∧\n        (∀ x ρ, Matrix.trace (J x ρ) =\n          Matrix.trace (ρ * ((s : ℂ) • Q x +\n            (((1 - s) / (d : ℝ) : ℝ) : ℂ) • (1 : Matrix (Fin d) (Fin d) ℂ))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the displayed instrument put\n\n$$\nb=\\sqrt{1-t},\\qquad\na=\\frac{\\sqrt{1+(d^2-1)t}-b}{d},\\qquad\nA_x=\\left(a+\\frac{2b}{d}\\right)I-bQ(x).\n$$\n\nIts outcome maps are\n\n$$\n\\widetilde{\\mathcal J}^{(t)}_-(x,\\rho)=\n\\frac{1}{d}\\left[b^2\\operatorname{tr}\\bigl(\\rho(I-Q(x))\\bigr)Q(x)+A_x\\rho A_x\\right].\n$$",
+      "id": "specified-outcome-formula",
+      "lean_fragment": "      let agreesWithFormula\n          (J : Fin d → (Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ)) :\n          Prop :=\n        ∀ x ρ, J x ρ =\n          (1 / (d : ℂ)) •\n            (((((b ^ 2 : ℝ) : ℂ) * Matrix.trace (ρ * (1 - Q x))) • Q x) +\n              A x * ρ * A x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\omega=e^{2\\pi i/d}$ and define the Weyl operators by $W(k,\\ell)\\varphi_z=\\omega^{\\ell z}\\varphi_{k+z}$, with labels in $\\mathbb Z_d$. A joint instrument is Weyl-covariant when the following holds for all $k,\\ell,z\\in\\mathbb Z_d$ and all $\\rho$.\n\n$$\nW(k,\\ell)J_z(\\rho)W(k,\\ell)^*\n=J_{k+z}\\bigl(W(k,\\ell)\\rho W(k,\\ell)^*\\bigr).\n$$",
+      "id": "weyl-covariance",
+      "lean_fragment": "      let shift : Fin d → Fin d → Fin d := fun k z =>\n        ⟨(k.val + z.val) % d, Nat.mod_lt _ (Nat.zero_lt_of_lt z.isLt)⟩\n      let omega : ℂ := Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (d : ℂ))\n      let W : Fin d → Fin d → Matrix (Fin d) (Fin d) ℂ := fun k l =>\n        let standard : Matrix (Fin d) (Fin d) ℂ := fun row col =>\n          if row = shift k col then omega ^ (l.val * col.val) else 0\n        (U : Matrix (Fin d) (Fin d) ℂ) * standard *\n          (U : Matrix (Fin d) (Fin d) ℂ).conjTranspose\n      let joint (J : Fin d → (Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ)) :\n          Prop :=\n        (∀ x, (show Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ from\n          fun (outRow, inRow) (outCol, inCol) =>\n            J x (Matrix.single inRow inCol (1 : ℂ)) outRow outCol).PosSemidef) ∧\n        (∀ ρ, (∑ x : Fin d, J x ρ) =\n          (t : ℂ) • ρ + ((((1 - t) / (d : ℝ) : ℝ) : ℂ) * Matrix.trace ρ) •\n            (1 : Matrix (Fin d) (Fin d) ℂ)) ∧\n        (∀ x ρ, Matrix.trace (J x ρ) =\n          Matrix.trace (ρ * ((s : ℂ) • Q x +\n            (((1 - s) / (d : ℝ) : ℝ) : ℂ) • (1 : Matrix (Fin d) (Fin d) ℂ))))\n      let covariant\n          (J : Fin d → (Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ)) :\n          Prop :=\n        ∀ k l z ρ, W k l * J z ρ * (W k l).conjTranspose =\n          J (shift k z) (W k l * ρ * (W k l).conjTranspose)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The registered proposition gives the pointwise characterization for both questions. In each class, every joint instrument agrees outcome by outcome with $\\widetilde{\\mathcal J}^{(t)}_-$ if and only if $d=2$ or $t=1$. The displayed instrument belongs to the Weyl-covariant class for every admissible pair on the arc.",
+      "id": "existence",
+      "lean_fragment": "      (∃ J, joint J ∧ covariant J ∧ agreesWithFormula J) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of parameters on the lower boundary arc specified below, determine whether $\\widetilde{\\mathcal J}^{(t)}_-$ is the unique joint instrument for the noisy meter $Q_s$ and the depolarizing channel $I_t$. Determine also whether it is unique among Weyl-covariant joint instruments for the same pair.\n\nThe registered proposition gives the pointwise characterization for both questions. In each class, every joint instrument agrees outcome by outcome with $\\widetilde{\\mathcal J}^{(t)}_-$ if and only if $d=2$ or $t=1$. The displayed instrument belongs to the Weyl-covariant class for every admissible pair on the arc.",
+      "id": "unrestricted-uniqueness",
+      "lean_fragment": "        ((∀ J, joint J → agreesWithFormula J) ↔ (d = 2 ∨ t = 1)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of parameters on the lower boundary arc specified below, determine whether $\\widetilde{\\mathcal J}^{(t)}_-$ is the unique joint instrument for the noisy meter $Q_s$ and the depolarizing channel $I_t$. Determine also whether it is unique among Weyl-covariant joint instruments for the same pair.\n\nThe registered proposition gives the pointwise characterization for both questions. In each class, every joint instrument agrees outcome by outcome with $\\widetilde{\\mathcal J}^{(t)}_-$ if and only if $d=2$ or $t=1$. The displayed instrument belongs to the Weyl-covariant class for every admissible pair on the arc.",
+      "id": "covariant-uniqueness",
+      "lean_fragment": "        ((∀ J, joint J → covariant J → agreesWithFormula J) ↔ (d = 2 ∨ t = 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-efd147fec74221e533babd04e1fb25034eefaaa9",
+  "reading": {
+    "en": {
+      "contribution": "The formal target specifies the closed lower arc for every labeled orthonormal basis. It requires existence of the displayed covariant instrument and states that each of the two uniqueness properties holds exactly in dimension two or at the identity-channel endpoint.",
+      "credit": "Claudio Carmeli, Teiko Heinosaari and Alessandro Toigo posed the two uniqueness questions for the lower arc and established that their displayed maps form a covariant joint instrument. The fixed Trureturing theorem for the upper boundary applies at the common endpoint and to dimension two after exchanging the outcome labels.",
+      "motivation": "The noisy sharp meter and the depolarizing channel specify the measurement and channel marginals of one instrument. The lower compatibility arc asks when these marginals determine the outcome maps, both for arbitrary instruments and under Weyl covariance.",
+      "statement": "For every pair of parameters on the lower boundary arc specified below, determine whether $\\widetilde{\\mathcal J}^{(t)}_-$ is the unique joint instrument for the noisy meter $Q_s$ and the depolarizing channel $I_t$. Determine also whether it is unique among Weyl-covariant joint instruments for the same pair.\n\nThe registered proposition gives the pointwise characterization for both questions. In each class, every joint instrument agrees outcome by outcome with $\\widetilde{\\mathcal J}^{(t)}_-$ if and only if $d=2$ or $t=1$. The displayed instrument belongs to the Weyl-covariant class for every admissible pair on the arc.",
+      "title": "Uniqueness of the lower-arc joint instrument for a noisy sharp meter and a depolarizing channel"
+    },
+    "zh": {
+      "contribution": "形式化命题对任意带标号的标准正交基指定闭下边界弧，要求所给协变联合仪器存在，并把两类仪器的逐点唯一性分别刻画为维数等于二或信道为恒等信道。",
+      "credit": "Claudio Carmeli、Teiko Heinosaari 与 Alessandro Toigo 提出下边界弧的两个唯一性问题，并证明所给映射构成 Weyl 协变的联合仪器。Trureturing 的固定上边界定理覆盖共同端点，交换两个结果标号后也适用于二维。",
+      "motivation": "带噪锐测量和退极化信道是联合量子仪器的两个边缘。沿相容区域的下边界弧，考察这两个边缘何时足以逐结果确定仪器，并比较任意联合仪器与 Weyl 协变联合仪器的唯一性。",
+      "statement": "对于下述下边界弧上的每一组参数，判断 $\\widetilde{\\mathcal J}^{(t)}_-$ 是否是带噪测量 $Q_s$ 与退极化信道 $I_t$ 的唯一联合量子仪器。再判断它在同一对边缘所对应的 Weyl 协变联合量子仪器中是否唯一。\n\n登记的命题逐点刻画这两个问题。在每一类中，所有联合量子仪器都逐结果等于 $\\widetilde{\\mathcal J}^{(t)}_-$，当且仅当 $d=2$ 或 $t=1$。对弧上每一组可行参数，所给仪器都属于 Weyl 协变类。",
+      "title": "带噪锐测量与退极化信道在下边界弧上的联合量子仪器唯一性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-074148-811F-LowerBoundaryInstrumentUniqueness",
+  "review_scope": {
+    "boundary_cases": "The qubit range starts at the minimum depolarizing-channel parameter. In higher dimensions it starts where the lower arc joins the straight segment. The identity-channel endpoint is shared with the upper arc.",
+    "correspondence": {
+      "conclusion": "The candidate answer includes existence and two separate pointwise biconditionals. Each says that every instrument in the relevant class agrees with equation forty-four exactly in dimension two or at the identity-channel endpoint.",
+      "correspondence": "Unitary columns represent arbitrary labeled bases, positivity of the output-first Choi matrix represents complete positivity, and complex linearity identifies matrix-wise equality with operational equality tested on all states.",
+      "definitions": "The rank-one projectors, noisy measurement, depolarizing channel, joint marginals, lower-arc formula and Weyl action match the definitions at the cited locations of the first arXiv version.",
+      "hypotheses": "The statement ranges over every dimension of at least two, each labeled orthonormal basis, and every parameter on the closed lower arc given by the first equality in the compatibility theorem and the formula restriction.",
+      "reviewer": "site-review-f0Fw37zRQm5Wd-szKsn0kLqrtiEHrjEwUS1EvBf7FjU",
+      "scope": "This is the first instrument named in the final uniqueness remark. The preceding upper-boundary question concerns equation forty-three, and the second instrument in that remark concerns the separate high-dimensional corner in equation forty-six.",
+      "source_statement": "At the end of section five on page thirty-three the three authors explicitly leave uniqueness of the equation forty-four instrument unclear, even within the Weyl-covariant class."
+    },
+    "dependencies": "The target imports Mathlib and specifies the objects explicitly. The source supplies the formulas, compatibility, and covariance. The fixed upper-boundary result gives two overlapping cases and supplies contextual credit.",
+    "domains": "Dimensions are natural numbers, noise parameters are real, labels use cyclic addition, and outcome maps are complex-linear endomorphisms of the full square matrix space.",
+    "nonvacuity": "Equation forty-four, its two marginals in equation forty-five, and its covariance on page twenty-nine provide a witness at every admitted point. The explicit existential conjunct reflects that witness.",
+    "preparer": "site-publication-efd147fec74221e533babd04e1fb25034eefaaa9",
+    "reviewer": "site-review-f0Fw37zRQm5Wd-szKsn0kLqrtiEHrjEwUS1EvBf7FjU",
+    "source_sha256": "9b38f2e895020aa1aa89a8f39ce53dab8dd16ec2b43d215e09b77543b6311e63",
+    "target_digest": "2e00ced6e9168207ac667ad086538a605fd10d023be93a94dc8018ad68d4c6bc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Claudio Carmeli",
+      "Teiko Heinosaari",
+      "Alessandro Toigo"
+    ],
+    "locator": "Section five, top of page thirty-three, final paragraph before the concluding remarks. The uniqueness remark expressly includes Weyl-covariant competitors. Its first instrument is the one in equation forty-four. Equations thirty-three and thirty-four specify the arc. Equation fifty-six specifies the restricted class.",
+    "path": "README.md",
+    "prior_credit": "Carmeli, Heinosaari and Toigo posed the uniqueness question and established existence and covariance of their displayed instrument. The fixed TrureTuring upper-boundary theorem supplies uniqueness at the common endpoint and, by exchanging the two outcome labels, in dimension two.",
+    "revision": "efd147fec74221e533babd04e1fb25034eefaaa9",
+    "sha256": "9b38f2e895020aa1aa89a8f39ce53dab8dd16ec2b43d215e09b77543b6311e63"
+  },
+  "source_digest": "9b38f2e895020aa1aa89a8f39ce53dab8dd16ec2b43d215e09b77543b6311e63",
+  "sources": {
+    "README.md": {
+      "sha256": "9b38f2e895020aa1aa89a8f39ce53dab8dd16ec2b43d215e09b77543b6311e63"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 2 ≤ d →\n    ∀ (U : Matrix.unitaryGroup (Fin d) ℂ) (t : ℝ),\n      (if d = 2 then -1 / ((d : ℝ) ^ 2 - 1)\n       else ((d : ℝ) - 2) / (2 * ((d : ℝ) - 1))) ≤ t →\n      t ≤ 1 →\n      let b : ℝ := Real.sqrt (1 - t)\n      let a : ℝ := (Real.sqrt (1 + ((d : ℝ) ^ 2 - 1) * t) - b) / (d : ℝ)\n      let s : ℝ :=\n        -2 * (1 - t + Real.sqrt ((1 - (d : ℝ) ^ 2) * t ^ 2 +\n          ((d : ℝ) ^ 2 - 2) * t + 1)) / (d : ℝ) ^ 2\n      let Q : Fin d → Matrix (Fin d) (Fin d) ℂ := fun x =>\n        (U : Matrix (Fin d) (Fin d) ℂ) * Matrix.single x x (1 : ℂ) *\n          (U : Matrix (Fin d) (Fin d) ℂ).conjTranspose\n      let A : Fin d → Matrix (Fin d) (Fin d) ℂ := fun x =>\n        ((a + 2 * b / (d : ℝ) : ℝ) : ℂ) • (1 : Matrix (Fin d) (Fin d) ℂ) -\n          (b : ℂ) • Q x\n      let shift : Fin d → Fin d → Fin d := fun k z =>\n        ⟨(k.val + z.val) % d, Nat.mod_lt _ (Nat.zero_lt_of_lt z.isLt)⟩\n      let omega : ℂ := Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (d : ℂ))\n      let W : Fin d → Fin d → Matrix (Fin d) (Fin d) ℂ := fun k l =>\n        let standard : Matrix (Fin d) (Fin d) ℂ := fun row col =>\n          if row = shift k col then omega ^ (l.val * col.val) else 0\n        (U : Matrix (Fin d) (Fin d) ℂ) * standard *\n          (U : Matrix (Fin d) (Fin d) ℂ).conjTranspose\n      let joint (J : Fin d → (Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ)) :\n          Prop :=\n        (∀ x, (show Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ from\n          fun (outRow, inRow) (outCol, inCol) =>\n            J x (Matrix.single inRow inCol (1 : ℂ)) outRow outCol).PosSemidef) ∧\n        (∀ ρ, (∑ x : Fin d, J x ρ) =\n          (t : ℂ) • ρ + ((((1 - t) / (d : ℝ) : ℝ) : ℂ) * Matrix.trace ρ) •\n            (1 : Matrix (Fin d) (Fin d) ℂ)) ∧\n        (∀ x ρ, Matrix.trace (J x ρ) =\n          Matrix.trace (ρ * ((s : ℂ) • Q x +\n            (((1 - s) / (d : ℝ) : ℝ) : ℂ) • (1 : Matrix (Fin d) (Fin d) ℂ))))\n      let covariant\n          (J : Fin d → (Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ)) :\n          Prop :=\n        ∀ k l z ρ, W k l * J z ρ * (W k l).conjTranspose =\n          J (shift k z) (W k l * ρ * (W k l).conjTranspose)\n      let agreesWithFormula\n          (J : Fin d → (Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ)) :\n          Prop :=\n        ∀ x ρ, J x ρ =\n          (1 / (d : ℂ)) •\n            (((((b ^ 2 : ℝ) : ℂ) * Matrix.trace (ρ * (1 - Q x))) • Q x) +\n              A x * ρ * A x)\n      (∃ J, joint J ∧ covariant J ∧ agreesWithFormula J) ∧\n        ((∀ J, joint J → agreesWithFormula J) ↔ (d = 2 ∨ t = 1)) ∧\n        ((∀ J, joint J → covariant J → agreesWithFormula J) ↔ (d = 2 ∨ t = 1))\n",
+    "state": "preparing",
+    "target_digest": "2e00ced6e9168207ac667ad086538a605fd10d023be93a94dc8018ad68d4c6bc"
+  },
+  "target_id": "proposition"
+}
