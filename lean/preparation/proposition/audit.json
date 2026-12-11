@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The qubit minimum is negative one third. The higher-dimensional threshold is exactly the shared arc and segment junction.",
+      "clause": "closed-lower-arc",
+      "conclusion": "The meter parameter is determined by the negative square-root branch of the first compatibility inequality along the arc.",
+      "definitions": "Unitary columns give the labeled orthonormal basis. Conjugating each diagonal matrix unit produces its rank-one projector.",
+      "dependencies": "Theorem four and equations thirty-three through thirty-five describe the branch, with the channel lower bound specified on page fifteen.",
+      "hypotheses": "The real parameter is bounded below by the dimension-specific threshold and above by one, with both inequalities weak.",
+      "nonvacuity": "The interval contains one in all allowed dimensions, and the radical factors into one minus the parameter times a nonnegative affine factor on the admitted interval.",
+      "quantifiers": "Every natural dimension at least two and every unitary basis change are quantified before each real channel parameter.",
+      "scope_and_credit": "The source authors distinguish the entire closed arc from the extra flat piece, whose interior has smaller channel parameter in higher dimensions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The criterion leaves zero and singular positive matrices admissible, including at degenerate parameter endpoints.",
+      "clause": "complete-positivity",
+      "conclusion": "Positive semidefiniteness of this Choi matrix is equivalent to complete positivity of the outcome map.",
+      "definitions": "The displayed Choi matrix places output then input in each tensor index, which is a permutation of the usual input-first index order.",
+      "dependencies": "The paper defines instruments by linear complete positivity on page five. The finite-dimensional Choi criterion gives the Lean encoding.",
+      "hypotheses": "The input and output are the same finite-dimensional complex matrix algebra, the setting of the Choi criterion.",
+      "nonvacuity": "The equation forty-four maps supply a completely positive family with both prescribed marginals on the closed arc.",
+      "quantifiers": "The family has a complex-linear map for each outcome, and the positivity requirement quantifies over all outcomes.",
+      "scope_and_credit": "The source definition allows arbitrary completely positive outcomes. Covariance enters only in its own predicate and restricted uniqueness clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the identity-channel endpoint the measurement effects are each the identity divided by the dimension, and the channel is the identity.",
+      "clause": "two-marginals",
+      "conclusion": "The map sum equals the channel and each trace evaluates the corresponding noisy projector with its identity contribution.",
+      "definitions": "The first equality fixes the sum of outcome maps. The second is the trace-dual form of each measurement effect.",
+      "dependencies": "Equations two, three, six and nineteen give the objects and marginals. The trace pairing is given in the notation section.",
+      "hypotheses": "The prescribed operators are the same noisy sharp measurement and depolarizing channel on the same matrix space.",
+      "nonvacuity": "Equation forty-five gives these same two marginals for the displayed maps throughout the admitted parameter interval.",
+      "quantifiers": "The channel equality holds for every input matrix and the trace equality holds for every outcome and every input matrix.",
+      "scope_and_credit": "Complex linearity extends state-tested identities to all matrices, since rank-one states span the matrix algebra over the complex numbers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At channel parameter one the trace term vanishes and the auxiliary operator becomes the identity. The negative qubit endpoint stays in the root domain.",
+      "clause": "specified-outcome-formula",
+      "conclusion": "The outcome is the sum of a trace-times-projector term and the two-sided auxiliary-operator product, all divided by dimension.",
+      "definitions": "The auxiliary operator is the shifted identity coefficient minus the scaled rank-one projector. Its coefficient uses the paper’s second a coefficient.",
+      "dependencies": "The coefficients are in equation ten and their extension on pages nineteen and twenty. Lean evaluates the definitions on lines eleven through twenty-one.",
+      "hypotheses": "Both square roots use the real values for the selected arc, including the signed second a coefficient at negative qubit parameters.",
+      "nonvacuity": "Equation forty-four and its marginals identify a joint instrument with exactly these values at all allowed arc points.",
+      "quantifiers": "Agreement requires the formula for every outcome and every complex input matrix of the given dimension.",
+      "scope_and_credit": "Equation forty-four supplies the formula. The earlier upper-arc formula in equation forty-three has a different trace term and operator away from the shared endpoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The canonical convention applies unchanged in dimension two and at the closed-arc endpoints. An alternative primitive phase permutes the second label.",
+      "clause": "weyl-covariance",
+      "conclusion": "Conjugating the output agrees with conjugating the input and shifting the outcome by the first Weyl parameter as in equation fifty-six.",
+      "definitions": "The standard primitive phase and modular shift implement equation fifty-three, transported to the given basis by unitary conjugation.",
+      "dependencies": "Equations fifty-three and fifty-six define the action and its covariance. Real pi and the complex exponential give the standard generator.",
+      "hypotheses": "The covariance restriction is an additional predicate on an outcome family, with the two marginal conditions kept fixed.",
+      "nonvacuity": "Page twenty-nine records that equation forty-four is covariant. The specified family witnesses the restricted class at each admitted point.",
+      "quantifiers": "All three cyclic labels and every complex input matrix are quantified in the covariance identity.",
+      "scope_and_credit": "The canonical family includes the operators of any phase generated by a dth root. Its witness or counterexample transfers to that subfamily, and unrestricted uniqueness gives the positive cases for any such subfamily.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The original construction covers the qubit minimum, the higher-dimensional arc threshold, and the endpoint shared with the upper arc.",
+      "clause": "existence",
+      "conclusion": "The witness places the displayed instrument in both competitor classes and gives the logical existence component of uniqueness.",
+      "definitions": "A single family must satisfy complete positivity, both marginals, Weyl covariance and pointwise agreement with the displayed formula.",
+      "dependencies": "Equation forty-four supplies the construction, equation forty-five gives its marginals, and page twenty-nine records its covariance.",
+      "hypotheses": "The quantification uses the full closed equation forty-four arc specified in the definitions and assumptions.",
+      "nonvacuity": "The source supplies an actual family with the required marginals and covariance, which excludes vacuous uniqueness.",
+      "quantifiers": "For each fixed dimension, basis and allowed channel parameter, the claim has an explicit existential over joint instrument families.",
+      "scope_and_credit": "Existence and covariance are established by Carmeli, Heinosaari and Toigo. The separate classification of uniqueness is the candidate answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The criterion includes all qubit parameters and each identity endpoint. At a higher-dimensional lower threshold the criterion requires nonuniqueness.",
+      "clause": "unrestricted-uniqueness",
+      "conclusion": "All joint instruments equal the displayed one exactly when the dimension is two or the channel parameter is one.",
+      "definitions": "Agreement with the specified outcome formula means equality on every input for every index, hence equality of the outcome maps.",
+      "dependencies": "Page thirty-three supplies the unrestricted question. Equation forty-five fixes the marginals, and the fixed upper-boundary theorem covers the overlapping cases.",
+      "hypotheses": "Competitors need complete positivity and the two fixed marginals, with no additional covariance hypothesis.",
+      "nonvacuity": "The explicit existence clause makes failure of universal agreement precisely the existence of a distinct joint instrument.",
+      "quantifiers": "Each admitted parameter triple has a separate biconditional, with universal quantification over all joint outcome families.",
+      "scope_and_credit": "The authors left full lower-arc uniqueness open in this version. The proposed pointwise criterion is tested by this target and is separate from their compatibility theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The admissible set includes the qubit minimum and the higher-dimensional threshold. The positive criterion contains the shared identity endpoint.",
+      "clause": "covariant-uniqueness",
+      "conclusion": "Universal agreement in the restricted class holds exactly in dimension two or at the identity-channel endpoint, in both logical directions.",
+      "definitions": "The family must agree with exactly the same equation forty-four outcome map at each index and complex input.",
+      "dependencies": "Equation fifty-six fixes the restriction. Page twenty-nine supplies the covariant witness and page thirty-three expressly asks about uniqueness under this restriction.",
+      "hypotheses": "Covariance is imposed in addition to complete positivity and the common two marginals.",
+      "nonvacuity": "The existential supplies a member of the restricted class. Failure of agreement in this class requires a distinct covariant competitor.",
+      "quantifiers": "Each admitted parameter triple has its own biconditional quantifying over all joint outcome families that also satisfy covariance.",
+      "scope_and_credit": "The first named instrument in the final remark is the lower-arc formula. The other named instrument is the separate corner of equation forty-six.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e98c05b4d8728e6a04cd7d767bbc9e70e1278ed432d69acfd0bdf20338b43a7d",
+  "repository": "lean4human/L4H-20261211-074148-811F-LowerBoundaryInstrumentUniqueness",
+  "reviewer_operation": "site-review-f0Fw37zRQm5Wd-szKsn0kLqrtiEHrjEwUS1EvBf7FjU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final paragraph of section five in the first arXiv version gives two independently specifiable lower-side instruments and calls uniqueness unclear even under Weyl covariance. The registered target takes the first, equation forty-four, over its whole closed admissible arc. The two inequalities on the channel parameter follow from the channel interval and the formula restriction. The source definitions and both marginals are represented by the unitary projectors, Choi condition and the two matrix identities. The displayed witness and the two distinct pointwise biconditionals account for existence, unrestricted uniqueness and restricted uniqueness. The identity endpoint is retained and the flat segment is represented here only at its junction with the arc. The earlier upper-arc question and the equation forty-six corner have separate source coordinates. The paper establishes compatibility and covariance. The dimension and endpoint classification is the proposed answer to the source question.",
+  "source_digest": "9b38f2e895020aa1aa89a8f39ce53dab8dd16ec2b43d215e09b77543b6311e63",
+  "target_id": "proposition"
+}

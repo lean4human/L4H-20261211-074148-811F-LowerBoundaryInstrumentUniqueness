@@ -24,6 +24,30 @@
           "value": "这个刻画确定测量与信道两个边缘何时能唯一确定联合量子仪器。在二维情形与恒等信道端点可以唯一确定，限定 Weyl 协变时亦然。"
         }
       },
+      "review": {
+        "boundary_cases": "The qubit range starts at the minimum depolarizing-channel parameter. In higher dimensions it starts where the lower arc joins the straight segment. The identity-channel endpoint is shared with the upper arc.",
+        "correspondence": {
+          "conclusion": "The candidate answer includes existence and two separate pointwise biconditionals. Each says that every instrument in the relevant class agrees with equation forty-four exactly in dimension two or at the identity-channel endpoint.",
+          "correspondence": "Unitary columns represent arbitrary labeled bases, positivity of the output-first Choi matrix represents complete positivity, and complex linearity identifies matrix-wise equality with operational equality tested on all states.",
+          "definitions": "The rank-one projectors, noisy measurement, depolarizing channel, joint marginals, lower-arc formula and Weyl action match the definitions at the cited locations of the first arXiv version.",
+          "hypotheses": "The statement ranges over every dimension of at least two, each labeled orthonormal basis, and every parameter on the closed lower arc given by the first equality in the compatibility theorem and the formula restriction.",
+          "reviewer": "site-review-f0Fw37zRQm5Wd-szKsn0kLqrtiEHrjEwUS1EvBf7FjU",
+          "scope": "This is the first instrument named in the final uniqueness remark. The preceding upper-boundary question concerns equation forty-three, and the second instrument in that remark concerns the separate high-dimensional corner in equation forty-six.",
+          "source_statement": "At the end of section five on page thirty-three the three authors explicitly leave uniqueness of the equation forty-four instrument unclear, even within the Weyl-covariant class."
+        },
+        "dependencies": "The target imports Mathlib and specifies the objects explicitly. The source supplies the formulas, compatibility, and covariance. The fixed upper-boundary result gives two overlapping cases and supplies contextual credit.",
+        "domains": "Dimensions are natural numbers, noise parameters are real, labels use cyclic addition, and outcome maps are complex-linear endomorphisms of the full square matrix space.",
+        "evidence": {
+          "audit_sha256": "a44a2a173f1bd17f51a6b80d00de74d7ace64fd97f8464d6ceec0320b92b0dd2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e98c05b4d8728e6a04cd7d767bbc9e70e1278ed432d69acfd0bdf20338b43a7d"
+        },
+        "nonvacuity": "Equation forty-four, its two marginals in equation forty-five, and its covariance on page twenty-nine provide a witness at every admitted point. The explicit existential conjunct reflects that witness.",
+        "preparer": "site-publication-efd147fec74221e533babd04e1fb25034eefaaa9",
+        "reviewer": "site-review-f0Fw37zRQm5Wd-szKsn0kLqrtiEHrjEwUS1EvBf7FjU",
+        "source_sha256": "9b38f2e895020aa1aa89a8f39ce53dab8dd16ec2b43d215e09b77543b6311e63",
+        "target_digest": "2e00ced6e9168207ac667ad086538a605fd10d023be93a94dc8018ad68d4c6bc"
+      },
       "source": {
         "authors": [
           "Claudio Carmeli",
@@ -36,7 +60,7 @@
         "revision": "efd147fec74221e533babd04e1fb25034eefaaa9",
         "sha256": "9b38f2e895020aa1aa89a8f39ce53dab8dd16ec2b43d215e09b77543b6311e63"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2e00ced6e9168207ac667ad086538a605fd10d023be93a94dc8018ad68d4c6bc"
     }
   }
